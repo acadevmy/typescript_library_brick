@@ -6,8 +6,7 @@ export default defineConfig({
   build: {
     lib: {
       name: 'index',
-      entry: [resolve(__dirname, "src/index.ts")],
-      formats: ["es", "cjs", "iife", "umd"],
+      entry: [resolve(import.meta.dirname, "src/index.ts")],
       tsconfigPath: 'tsconfig.build.json',
       treeshake: true,
     },
@@ -25,12 +24,14 @@ export default defineConfig({
     ssrManifest: true,
     assetsDir: "src/assets",
     chunkSizeWarningLimit: 500,
-    commonjsOptions: {
-      sourceMap: true,
-      strictRequires: true,
-    },
-    rollupOptions: {
+    rolldownOptions: {
       treeshake: true,
+      output: [
+        { format: "es", entryFileNames: "index.mjs" },
+        { format: "cjs", entryFileNames: "index.cjs" },
+        { format: "iife", entryFileNames: "index.iife.js", name: "index" },
+        { format: "umd", entryFileNames: "index.umd.js", name: "index" },
+      ],
     }
   },
   plugins: [
